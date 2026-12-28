@@ -1,0 +1,17 @@
+{
+  "title": "EC2 status check failures",
+  "description": "0 means the check passed and 1 means it failed. Default metric, published every minute at no charge.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/EC2", "StatusCheckFailed_Instance", "InstanceId", "your-instance-id", {"label": "Instance check"}],
+    ["AWS/EC2", "StatusCheckFailed_System", "InstanceId", "your-instance-id", {"label": "System check"}]
+  ],
+  "stat": "Maximum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Failed (0 or 1)", "showUnits": false, "min": 0, "max": 1}}
+}

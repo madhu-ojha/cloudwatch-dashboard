@@ -1,0 +1,17 @@
+{
+  "title": "EC2 disk operations: instance store",
+  "description": "Completed read and write operations on instance store volumes only. An instance without instance store volumes reports 0 or nothing.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/EC2", "DiskReadOps", "InstanceId", "your-instance-id", {"label": "Read"}],
+    ["AWS/EC2", "DiskWriteOps", "InstanceId", "your-instance-id", {"label": "Write"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Operations per period", "showUnits": false, "min": 0}}
+}

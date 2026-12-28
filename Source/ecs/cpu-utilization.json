@@ -1,0 +1,17 @@
+{
+  "title": "ECS service CPU utilization",
+  "description": "CPU used by the service's tasks as a share of the reserved CPU. Default metric for EC2 and Fargate tasks, published only while tasks are running.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/ECS", "CPUUtilization", "ClusterName", "your-cluster-name", "ServiceName", "your-service-name", {"label": "Average"}],
+    ["AWS/ECS", "CPUUtilization", "ClusterName", "your-cluster-name", "ServiceName", "your-service-name", {"label": "Maximum", "stat": "Maximum"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Percent", "showUnits": false, "min": 0}}
+}

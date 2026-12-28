@@ -1,0 +1,17 @@
+{
+  "title": "EC2 CPU utilization",
+  "description": "Share of the instance's allocated compute capacity in use. Default metric; 5-minute datapoints with basic monitoring, 1-minute with detailed monitoring.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/EC2", "CPUUtilization", "InstanceId", "your-instance-id", {"label": "Average"}],
+    ["AWS/EC2", "CPUUtilization", "InstanceId", "your-instance-id", {"label": "Maximum", "stat": "Maximum"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Percent", "showUnits": false, "min": 0, "max": 100}}
+}

@@ -1,0 +1,17 @@
+{
+  "title": "EC2 disk operations: EBS volumes",
+  "description": "Completed read and write operations on all attached EBS volumes. Default metric on Nitro-based instances other than bare metal; not published for other types.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/EC2", "EBSReadOps", "InstanceId", "your-instance-id", {"label": "Read"}],
+    ["AWS/EC2", "EBSWriteOps", "InstanceId", "your-instance-id", {"label": "Write"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Operations per period", "showUnits": false, "min": 0}}
+}

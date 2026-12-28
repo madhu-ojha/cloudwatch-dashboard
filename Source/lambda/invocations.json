@@ -1,0 +1,16 @@
+{
+  "title": "Lambda invocations",
+  "description": "Number of times the function code ran, including runs that ended in a function error. Throttled requests are not counted. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/Lambda", "Invocations", "FunctionName", "your-function-name", {"label": "Invocations"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Invocations per period", "showUnits": false, "min": 0}}
+}

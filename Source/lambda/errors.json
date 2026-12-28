@@ -1,0 +1,16 @@
+{
+  "title": "Lambda errors",
+  "description": "Number of invocations that ended in a function error. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/Lambda", "Errors", "FunctionName", "your-function-name", {"label": "Errors"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Errors per period", "showUnits": false, "min": 0}}
+}

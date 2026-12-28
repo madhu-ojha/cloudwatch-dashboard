@@ -1,0 +1,18 @@
+{
+  "title": "Lambda duration",
+  "description": "Time the function code spent processing an event. Cold start time is not included. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/Lambda", "Duration", "FunctionName", "your-function-name", {"label": "Average"}],
+    ["AWS/Lambda", "Duration", "FunctionName", "your-function-name", {"label": "p95", "stat": "p95"}],
+    ["AWS/Lambda", "Duration", "FunctionName", "your-function-name", {"label": "Maximum", "stat": "Maximum"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Milliseconds", "showUnits": false, "min": 0}}
+}
