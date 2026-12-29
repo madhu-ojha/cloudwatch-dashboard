@@ -1,0 +1,17 @@
+{
+  "title": "ALB healthy and unhealthy hosts",
+  "description": "Fewest healthy and most unhealthy targets seen in each period. Default metric; needs both the target group and the load balancer dimension.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/ApplicationELB", "HealthyHostCount", "TargetGroup", "targetgroup/your-target-group/1234567890abcdef", "LoadBalancer", "app/your-load-balancer/1234567890abcdef", {"label": "Healthy (minimum)", "stat": "Minimum"}],
+    ["AWS/ApplicationELB", "UnHealthyHostCount", "TargetGroup", "targetgroup/your-target-group/1234567890abcdef", "LoadBalancer", "app/your-load-balancer/1234567890abcdef", {"label": "Unhealthy (maximum)", "stat": "Maximum"}]
+  ],
+  "stat": "Maximum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Hosts", "showUnits": false, "min": 0}}
+}

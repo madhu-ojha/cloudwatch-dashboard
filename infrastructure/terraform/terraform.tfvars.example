@@ -1,0 +1,45 @@
+# Copy to terraform.tfvars, which Git ignores, and adjust.
+
+aws_region   = "us-east-1"
+project_name = "cloudwatch-report"
+environment  = "demo"
+
+report_title      = "AWS Infrastructure Monitoring"
+report_timezone   = "Asia/Kathmandu"
+monitored_regions = ["us-east-1", "ap-south-1"]
+
+schedule_timezone = "Asia/Kathmandu"
+schedules = {
+  daily = {
+    expression = "cron(0 7 * * ? *)" # every day at 07:00
+    duration   = "24h"
+  }
+  # weekly = {
+  #   expression = "cron(0 8 ? * MON *)" # Mondays at 08:00
+  #   duration   = "7d"
+  # }
+  # monthly = {
+  #   expression = "cron(0 9 1 * ? *)" # first day of the month at 09:00
+  #   duration   = "30d"               # the last 30 days, not the calendar month
+  # }
+}
+
+lambda_memory_mb       = 512
+lambda_timeout_seconds = 300
+log_retention_days     = 30
+
+report_bucket_name    = "" # empty generates a name that contains the account ID
+report_retention_days = 90
+force_destroy_bucket  = false
+
+email = {
+  enabled = false
+  # sender         = "reports@example.com" # must be verified in SES
+  # recipients     = ["team@example.com"]
+  # ses_region     = "us-east-1"
+  # presigned_urls = false
+}
+
+tags = {
+  Owner = "platform-team"
+}

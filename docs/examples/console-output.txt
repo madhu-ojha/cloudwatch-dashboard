@@ -1,0 +1,14 @@
+$ python main.py --demo --region us-east-1 --service rds
+2026-12-28T16:38:19Z INFO    src.metric_exporter: [1/5] exported rds-cpu-utilization (us-east-1)
+2026-12-28T16:38:19Z INFO    src.metric_exporter: [2/5] exported rds-database-connections (us-east-1)
+2026-12-28T16:38:19Z INFO    src.metric_exporter: [3/5] exported rds-free-storage-space (us-east-1)
+2026-12-28T16:38:19Z INFO    src.metric_exporter: [4/5] exported rds-freeable-memory (us-east-1)
+2026-12-28T16:38:19Z INFO    src.metric_exporter: [5/5] exported rds-read-write-latency (us-east-1)
+2026-12-28T16:38:19Z INFO    src.report_generator: wrote 7 file(s) to Output
+2026-12-28T16:38:19Z INFO    src.runner: run 20261228T163819Z finished: success (5 exported, 0 failed, 0 skipped, 0 delivery errors)
+
+$ python main.py --validate --service ecs
+OK       Source/ecs/cpu-utilization.json  (replace your-cluster-name, your-service-name before a live run)
+OK       Source/ecs/memory-utilization.json  (replace your-cluster-name, your-service-name before a live run)
+
+Configuration is valid. Widget files: 2 valid, 0 invalid.

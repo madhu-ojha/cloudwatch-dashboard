@@ -1,0 +1,17 @@
+{
+  "title": "RDS read and write latency",
+  "description": "Average time taken per disk I/O operation. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/RDS", "ReadLatency", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Read"}],
+    ["AWS/RDS", "WriteLatency", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Write"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Seconds", "showUnits": false, "min": 0}}
+}

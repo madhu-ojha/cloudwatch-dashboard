@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated reports (genuine monitoring data must never be committed)
+Output/*
+!Output/.gitkeep
+
+# Local configuration and environment files
+.env
+.env.*
+!.env.example
+config/*
+!config/config.example.yaml
+
+# AWS credentials
+.aws/
+credentials
+*.pem
+*.key
+
+# Terraform state, plans and local variables
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Deployment artifacts
+build/
+dist/
+*.zip
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

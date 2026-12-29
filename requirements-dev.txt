@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8,<10
+pytest-cov>=5
+pypdf>=4               # reads generated PDFs back in the tests
+ruff>=0.6

@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadMetrics",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:GetMetricWidgetImage", "cloudwatch:GetMetricData"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OptionalUploadReports",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::YOUR-REPORT-BUCKET/reports/*"
+    },
+    {
+      "Sid": "OptionalSendEmail",
+      "Effect": "Allow",
+      "Action": ["ses:SendEmail", "ses:SendRawEmail"],
+      "Resource": "arn:aws:ses:YOUR-REGION:YOUR-ACCOUNT-ID:identity/*",
+      "Condition": {
+        "StringEquals": { "ses:FromAddress": "reports@example.com" }
+      }
+    }
+  ]
+}

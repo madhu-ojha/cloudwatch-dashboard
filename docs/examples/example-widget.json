@@ -1,0 +1,13 @@
+{
+  "title": "Orders API CPU utilization",
+  "description": "Example of a finished widget. The instance ID is not real.",
+  "metrics": [
+    ["AWS/EC2", "CPUUtilization", "InstanceId", "i-0123456789abcdef0", { "label": "Average" }],
+    ["AWS/EC2", "CPUUtilization", "InstanceId", "i-0123456789abcdef0", { "label": "Maximum", "stat": "Maximum" }]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "width": 900,
+  "height": 300,
+  "yAxis": { "left": { "label": "Percent", "showUnits": false, "min": 0, "max": 100 } }
+}

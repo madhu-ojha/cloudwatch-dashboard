@@ -1,0 +1,14 @@
+# A small configuration for a weekly PDF report about two services.
+project:
+  name: Orders Platform
+  environment: staging
+
+aws:
+  regions: [ap-south-1]
+
+report:
+  duration_hours: 7d
+  timezone: Asia/Kathmandu
+  period: 3600
+  formats: [pdf]
+  services: [ec2, rds]

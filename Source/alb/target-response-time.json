@@ -1,0 +1,17 @@
+{
+  "title": "ALB target response time",
+  "description": "Time from the request leaving the load balancer until the target starts to respond. Default metric, published only when there is a nonzero value.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/ApplicationELB", "TargetResponseTime", "LoadBalancer", "app/your-load-balancer/1234567890abcdef", {"label": "Average"}],
+    ["AWS/ApplicationELB", "TargetResponseTime", "LoadBalancer", "app/your-load-balancer/1234567890abcdef", {"label": "p95", "stat": "p95"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Seconds", "showUnits": false, "min": 0}}
+}

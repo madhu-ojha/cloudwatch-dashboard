@@ -1,0 +1,16 @@
+{
+  "title": "RDS free storage space",
+  "description": "Storage space still available to the DB instance. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/RDS", "FreeStorageSpace", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Free storage"}]
+  ],
+  "stat": "Minimum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Bytes", "showUnits": false, "min": 0}}
+}

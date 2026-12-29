@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadMetrics",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:GetMetricWidgetImage", "cloudwatch:GetMetricData"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "StoreReports",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::YOUR-REPORT-BUCKET/reports/*"
+    },
+    {
+      "Sid": "DetectMissingObjects",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::YOUR-REPORT-BUCKET"
+    },
+    {
+      "Sid": "WriteLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:YOUR-REGION:YOUR-ACCOUNT-ID:log-group:/aws/lambda/YOUR-FUNCTION:*"
+    },
+    {
+      "Sid": "ReportFailures",
+      "Effect": "Allow",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:YOUR-REGION:YOUR-ACCOUNT-ID:YOUR-FAILURE-QUEUE"
+    },
+    {
+      "Sid": "OptionalSendReports",
+      "Effect": "Allow",
+      "Action": ["ses:SendEmail", "ses:SendRawEmail"],
+      "Resource": "arn:aws:ses:YOUR-REGION:YOUR-ACCOUNT-ID:identity/*",
+      "Condition": {
+        "StringEquals": { "ses:FromAddress": "reports@example.com" }
+      }
+    }
+  ]
+}

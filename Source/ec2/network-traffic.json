@@ -1,0 +1,17 @@
+{
+  "title": "EC2 network traffic",
+  "description": "Bytes received and sent on all network interfaces in each period. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/EC2", "NetworkIn", "InstanceId", "your-instance-id", {"label": "Network in"}],
+    ["AWS/EC2", "NetworkOut", "InstanceId", "your-instance-id", {"label": "Network out"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Bytes per period", "showUnits": false, "min": 0}}
+}

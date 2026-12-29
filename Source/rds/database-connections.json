@@ -1,0 +1,17 @@
+{
+  "title": "RDS database connections",
+  "description": "Client network connections to the DB instance. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/RDS", "DatabaseConnections", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Average"}],
+    ["AWS/RDS", "DatabaseConnections", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Maximum", "stat": "Maximum"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Connections", "showUnits": false, "min": 0}}
+}

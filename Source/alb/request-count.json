@@ -1,0 +1,16 @@
+{
+  "title": "ALB request count",
+  "description": "Requests for which the load balancer could choose a target. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/ApplicationELB", "RequestCount", "LoadBalancer", "app/your-load-balancer/1234567890abcdef", {"label": "Requests"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Requests per period", "showUnits": false, "min": 0}}
+}

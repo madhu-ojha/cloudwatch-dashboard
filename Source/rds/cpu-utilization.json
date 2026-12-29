@@ -1,0 +1,17 @@
+{
+  "title": "RDS CPU utilization",
+  "description": "Share of the DB instance's CPU in use. Default metric; per-process detail needs Enhanced Monitoring.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Average"}],
+    ["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "your-db-instance-id", {"label": "Maximum", "stat": "Maximum"}]
+  ],
+  "stat": "Average",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Percent", "showUnits": false, "min": 0, "max": 100}}
+}

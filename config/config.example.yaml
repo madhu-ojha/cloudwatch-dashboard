@@ -1,0 +1,60 @@
+# Example configuration. Copy it to config/config.yaml, which is loaded automatically
+# and ignored by Git.
+#
+# Precedence, lowest to highest:
+#   built-in defaults < this file < CWREPORT_* environment variables < command-line options
+#
+# Never put AWS access keys here. Use an AWS profile or an IAM role.
+
+project:
+  name: AWS Infrastructure Monitoring
+  environment: demo
+
+aws:
+  # Widgets run once in every Region listed here. A widget with its own top-level
+  # "region" runs only there, and is skipped if that Region is not in this list.
+  regions:
+    - us-east-1
+    - ap-south-1
+  # profile: development
+  max_attempts: 5             # attempts per API call, with exponential backoff
+
+report:
+  # Settings in this section replace the value in every widget file.
+  # Remove one to keep what each widget file says.
+  duration_hours: 24          # hours, or a form such as 90m, 24h, 7d, 2w
+  timezone: Asia/Kathmandu    # IANA name, used in graphs and reports
+  period: 300                 # 1, 5, 10, 30 or a multiple of 60 seconds
+  # width: 900                # pixels, 1 to 2000
+  # height: 300
+  default_statistic: Average  # only for widgets that do not name a statistic
+  include_statistics: true    # one GetMetricData call per graph
+  formats:
+    - png
+    - html
+    - pdf
+  # services: [ec2, rds]      # default: every service
+
+paths:
+  source_dir: Source
+  output_dir: Output
+
+storage:
+  upload_to_s3: false
+  bucket_name: ""
+  prefix: reports/
+  # bucket_region: us-east-1  # default: the Region of your profile
+  # kms_key_id: alias/reports # default: encryption with S3 managed keys (SSE-S3)
+  presigned_urls: false       # temporary links to the HTML and PDF reports
+  presigned_url_expiry_seconds: 3600
+
+notification:
+  enabled: false
+  sender: ""                  # must be a verified SES identity
+  recipients: []
+  # ses_region: us-east-1     # default: the Region of your profile
+  attach_pdf: true
+  max_attachment_mb: 10
+
+logging:
+  level: INFO                 # DEBUG, INFO, WARNING or ERROR

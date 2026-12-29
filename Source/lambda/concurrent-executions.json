@@ -1,0 +1,16 @@
+{
+  "title": "Lambda concurrent executions",
+  "description": "Function instances processing events at the same time. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/Lambda", "ConcurrentExecutions", "FunctionName", "your-function-name", {"label": "Concurrent executions"}]
+  ],
+  "stat": "Maximum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Executions", "showUnits": false, "min": 0}}
+}

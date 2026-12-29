@@ -1,0 +1,16 @@
+{
+  "title": "Lambda throttles",
+  "description": "Invocation requests rejected because no concurrency was available. Default metric.",
+  "view": "timeSeries",
+  "stacked": false,
+  "metrics": [
+    ["AWS/Lambda", "Throttles", "FunctionName", "your-function-name", {"label": "Throttles"}]
+  ],
+  "stat": "Sum",
+  "period": 300,
+  "start": "-PT24H",
+  "end": "PT0H",
+  "width": 900,
+  "height": 300,
+  "yAxis": {"left": {"label": "Throttles per period", "showUnits": false, "min": 0}}
+}
